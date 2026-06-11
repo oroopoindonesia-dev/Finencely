@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financely Premium Edition</title>
+    
+    <!-- GABUNGAN MANIFEST JSON LANGSUNG DI HTML (MENGGUNAKAN DATA URL) -->
+    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkZpbmFuY2VseSBQcmVtaXVtIEVkaXRpb24iLAogICJzaG9ydF9uYW1lIjogIkZpbmFuY2VseSIsCiAgImRlc2NyaXB0aW9uIjogIkFwbGlrYXNpIFBlbmNhdGF0IEtlc2VoYXRhbiBGaW5hbnNpYWwgTW9kZXJuIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwZjE3MmEiLAogICJ0aGVtZV9jb2xvciI6ICIjNGY0NmU1IiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsPHN2ZyB4bWxucz0lMjJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyUyMiB2aWV3Qm94PSUyMjAgMCAxMDAgMTAwJTIyPjx0ZXh0IHk9JTIyLjllbSUyMiBmb250LXNpemU9JTIyOTAlMjI+🪙PC90ZXh0Pjwvc3ZnPiIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJwdXJwb3NlIjogImFueSIKICAgIH0KICBdCn0=">
+    
+    <!-- Favicon Logo Uang (🪙) Untuk Browser -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪙</text></svg>">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Menggunakan Tailwind CSS Online -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body class="bg-slate-900 font-sans min-h-screen flex items-center justify-center p-4 text-slate-100">
+
+    <!-- ========================================== -->
+    <!-- 1. LAYAR LOGIN SIMULASI                    -->
+    <!-- ========================================== -->
+    <div id="layar-login" class="bg-slate-800 p-8 rounded-3xl shadow-2xl border border-slate-700 w-full max-w-md transition-all duration-300">
+        <div class="text-center mb-6">
+            <div class="text-4xl mb-2">🪙</div>
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400">Financely</h1>
+            <p class="text-xs text-slate-400 mt-1">Premium Edition - Verifikasi Sistem 2026</p>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nama Pengguna (Username)</label>
+                <input type="text" id="username" placeholder="Masukkan username..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-violet-500 text-white">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Kata Sandi (Password)</label>
+                <input type="password" id="password" placeholder="Masukkan password..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-violet-500 text-white">
+            </div>
+            
+            <button onclick="cekLoginSimulasi()" class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-indigo-900/30 transition duration-200 mt-2 cursor-pointer text-sm">
+                Masuk Sistem
+            </button>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-700/50 text-center">
+            <p class="text-xs text-amber-400/90 font-medium bg-amber-950/40 py-2 px-3 rounded-lg border border-amber-900/30">
+                💡 Gunakan akun default untuk masuk instan:<br>
+                <span class="text-slate-300">Username:</span> <strong class="text-white">anakhebat</strong> &nbsp;|&nbsp; <span class="text-slate-300">Password:</span> <strong class="text-white">12345</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. HALAMAN UTAMA LAPORAN KEUANGAN          -->
+    <!-- ========================================== -->
+    <div id="halaman-kalkulator" class="hidden w-full max-w-lg bg-slate-800 p-6 rounded-3xl shadow-2xl border border-slate-700 space-y-6">
+        
+        <div class="flex justify-between items-start border-b border-slate-700/50 pb-4">
+            <div>
+                <h2 class="text-xl font-bold text-white">Laporan Kesehatan Finansial</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Perbarui Terakhir: Kamis, 21 Mei 2026</p>
+            </div>
+            <span class="bg-emerald-950 text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-900/50 uppercase tracking-wide">
+                Terverifikasi Sistem
+            </span>
+        </div>
+
+        <!-- FORM INPUT DATA -->
+        <div class="grid grid-cols-2 gap-4 bg-slate-900/50 p-4 rounded-2xl border border-slate-700/30">
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Pendapatan (Rp)</label>
+                <input type="number" id="input-pendapatan" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-violet-500">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Pengeluaran (Rp)</label>
+                <input type="number" id="input-pengeluaran" value="5000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-violet-500">
+            </div>
+            <button onclick="hitungKeuangan()" class="col-span-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 rounded-xl text-xs transition cursor-pointer">
+                🔄 Hitung Ulang Data Keuangan
+            </button>
+        </div>
+
+        <!-- KARTU UTAMA -->
+        <div id="kartu-utama" class="p-6 rounded-2xl shadow-lg transition-all duration-500">
+            <p class="text-xs font-medium opacity-80 uppercase tracking-wider">Sisa Saldo Bersih / Uang Akhir</p>
+            <p id="teks-saldo" class="text-3xl font-black mt-1 tracking-tight">Rp 0</p>
+            
+            <div class="mt-4 pt-3 border-t border-white/20 flex items-center gap-2 text-xs font-bold">
+                <span id="teks-indikator">...</span>
+            </div>
+        </div>
+
+        <!-- RINCIAN KUMULATIF -->
+        <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/50">
+                <p class="text-xs text-slate-400">Pendapatan Kumulatif</p>
+                <p id="teks-kumulatif-pendapatan" class="text-base font-bold text-white mt-0.5">Rp 0</p>
+            </div>
+            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/50">
+                <p class="text-xs text-slate-400">Total Pengeluaran</p>
+                <p id="teks-kumulatif-pengeluaran" class="text-base font-bold text-white mt-0.5">Rp 0</p>
+            </div>
+        </div>
+
+        <!-- REKOMENDASI PINTAR -->
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-700/80">
+            <h3 class="text-xs font-bold text-violet-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                ✨ Rekomendasi Pintar Financely
+            </h3>
+            <p id="teks-rekomendasi" class="text-xs text-slate-300 leading-relaxed">...</p>
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        function cekLoginSimulasi() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+
+            if (user === "anakhebat" && pass === "12345") {
+                document.getElementById('layar-login').classList.add('hidden');
+                document.getElementById('halaman-kalkulator').classList.remove('hidden');
+                hitungKeuangan();
+            } else {
+                alert("❌ Akses Ditolak! Username atau Password salah.");
+            }
+        }
+
+        function formatRupiah(angka) {
+            const opsi = { style: 'currency', currency: 'IDR', minimumFractionDigits: 2 };
+            return new Intl.NumberFormat('id-ID', opsi).format(angka);
+        }
+
+        function hitungKeuangan() {
+            const pendapatan = parseFloat(document.getElementById('input-pendapatan').value) || 0;
+            const pengeluaran = parseFloat(document.getElementById('input-pengeluaran').value) || 0;
+            const saldo = pendapatan - pengeluaran;
+
+            document.getElementById('teks-kumulatif-pendapatan').innerText = formatRupiah(pendapatan);
+            document.getElementById('teks-kumulatif-pengeluaran').innerText = formatRupiah(pengeluaran);
+            document.getElementById('teks-saldo').innerText = formatRupiah(saldo);
+
+            const kartuUtama = document.getElementById('kartu-utama');
+            const teksIndikator = document.getElementById('teks-indikator');
+            const teksRekomendasi = document.getElementById('teks-rekomendasi');
+
+            if (saldo < 0) {
+                kartuUtama.className = "bg-gradient-to-r from-rose-600 to-red-600 text-white p-6 rounded-2xl shadow-lg transition-all duration-500";
+                teksIndikator.innerText = "⚠️ Peringatan: Pengeluaran Melebihi Pendapatan!";
+                teksRekomendasi.innerText = `Perhatian! Anda mengalami defisit sebesar ${formatRupiah(saldo)}. Segera tinjau kembali pos pengeluaran non-esensial.`;
+            } else if (saldo === 0) {
+                kartuUtama.className = "bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 rounded-2xl shadow-lg transition-all duration-500";
+                teksIndikator.innerText = "⚖️ Status: Keuangan Seimbang (Pas-pasan)";teksRekomendasi.innerText = "Keuangan Anda seimbang, namun Anda tidak memiliki tabungan tersisa.";} else {kartuUtama.className = "bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 rounded-2xl shadow-lg transition-all duration-500";teksIndikator.innerText = "✅ Status: Finansial Sehat / Surplus";teksRekomendasi.innerText = Kerja bagus! Anda memiliki sisa saldo positif sebesar ${formatRupiah(saldo)}.;}}
